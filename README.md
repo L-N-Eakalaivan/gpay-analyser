@@ -203,8 +203,7 @@ mobile/
   src/lib/                            expo-sqlite, AES-GCM crypto, PDF extractor, sync client
   src/theme.ts                        shadcn tokens shared with the desktop CSS variables
   metro.config.js                     monorepo resolution for Metro
-  tests/pdfText.test.ts               on-device PDF extraction test (real PDF)
-samples/gpay-sample.csv               three months of synthetic data
+  tests/pdfText.test.ts               PDF extractor tests (no statement fixtures)
 tools/make_icons.py                   generates the app icons (PNG + ICO)
 docs/                                 architecture and API references
 ```
@@ -309,12 +308,13 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --port 8765
 ```
 
-Quick check with the bundled sample:
+Quick check with one of your own exports (no statement files ship with this
+repository, real or synthetic):
 
 ```bash
 curl -X POST http://127.0.0.1:8765/api/auth/local
 curl -H "Authorization: Bearer <token>" \
-     -F "file=@samples/gpay-sample.csv" -F "account=GPay" \
+     -F "file=@/path/to/your-statement.csv" -F "account=GPay" \
      http://127.0.0.1:8765/api/statements/import
 ```
 
@@ -393,7 +393,7 @@ ships no keystores, no `.env` files and no databases.
 ```bash
 npm run test:engine      # shared TypeScript engine — 26 tests
 npm run test:backend     # backend — 102 tests (uses backend/.venv)
-cd mobile && npm test    # on-device PDF extractor against a real PDF
+cd mobile && npm test    # PDF extractor unit tests (inputs built in memory)
 ```
 
 ```bash

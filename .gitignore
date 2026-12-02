@@ -30,6 +30,10 @@ desktop/src-tauri/binaries/*.exe
 desktop/src-tauri/binaries/*.bin
 
 # local data & secrets — never commit financial data
+# statement files, real or synthetic — this repo ships none
+samples/
+*.pdf
+
 *.db
 *.db-wal
 *.db-shm
