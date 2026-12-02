@@ -1,0 +1,387 @@
+{
+  "description": "Canonical engine output. shared/engine (TypeScript) and backend (Python) must both reproduce these values.",
+  "generatedAt": "2026-03-20T00:00:00.000Z",
+  "input": {
+    "format": "csv",
+    "csv": "Date,Time,Transaction Details,Type,Amount,Transaction ID,Status\n01/01/2026,09:12:00,Paid to Swiggy,Debit,349.00,UPI100000000001,SUCCESS\n01/01/2026,20:45:00,Paid to Netflix,Debit,649.00,UPI100000000002,SUCCESS\n02/01/2026,08:00:00,Paid to Uber,Debit,215.50,UPI100000000003,SUCCESS\n03/01/2026,11:30:00,Salary credit, Credit,85000.00,UPI100000000004,SUCCESS\n05/01/2026,19:00:00,Paid to BigBasket,Debit,2140.75,UPI100000000005,SUCCESS\n07/01/2026,10:00:00,Paid to Airtel,Debit,799.00,UPI100000000006,SUCCESS\n09/01/2026,22:10:00,Paid to XYZ1234,Debit,150.00,UPI100000000007,SUCCESS\n10/01/2026,13:00:00,Paid to self transfer to own account,Debit,5000.00,UPI100000000008,SUCCESS\n12/01/2026,14:20:00,Money received from Rahul, Credit,1500.00,UPI100000000009,SUCCESS\n15/01/2026,16:00:00,Paid to Netflix,Debit,649.00,UPI100000000010,SUCCESS\n20/01/2026,12:00:00,Paid to Apollo Pharmacy,Debit,320.00,UPI100000000011,SUCCESS\n25/01/2026,09:00:00,Paid to IRCTC,Debit,1245.00,UPI100000000012,SUCCESS\n01/02/2026,19:30:00,Paid to Swiggy,Debit,410.00,UPI100000000013,SUCCESS\n01/02/2026,20:46:00,Paid to Netflix,Debit,649.00,UPI100000000014,SUCCESS\n04/02/2026,10:00:00,Paid to Airtel,Debit,799.00,UPI100000000015,SUCCESS\n26/02/2026,18:00:00,Paid to Myntra,Debit,2799.00,UPI100000000016,SUCCESS\n01/03/2026,20:50:00,Paid to Netflix,Debit,649.00,UPI100000000017,SUCCESS\n03/03/2026,09:00:00,Paid to Swiggy,Debit,520.00,UPI100000000018,SUCCESS\n04/03/2026,10:05:00,Paid to Airtel,Debit,799.00,UPI100000000019,SUCCESS\n10/03/2026,12:00:00,Paid to Zepto,Debit,880.00,UPI100000000020,SUCCESS"
+  },
+  "expected": {
+    "transactionCount": 20,
+    "transactions": [
+      {
+        "id": "txn_1c9080d7717b7b48",
+        "date": "2026-01-01",
+        "amount": -34900,
+        "normalized": "PAID TO SWIGGY",
+        "merchant": "Swiggy",
+        "category": "food_dining",
+        "subcategory": "Food Delivery",
+        "type": "expense",
+        "fingerprint": "9052cc115e5a14d2",
+        "source": "rule",
+        "confidence": 0.85
+      },
+      {
+        "id": "txn_1541b450c7a1db1f",
+        "date": "2026-01-01",
+        "amount": -64900,
+        "normalized": "PAID TO NETFLIX",
+        "merchant": "Netflix",
+        "category": "entertainment",
+        "subcategory": "Streaming",
+        "type": "expense",
+        "fingerprint": "c358a60e608e254c",
+        "source": "rule",
+        "confidence": 0.88
+      },
+      {
+        "id": "txn_8e9cda9824e658b3",
+        "date": "2026-01-02",
+        "amount": -21550,
+        "normalized": "PAID TO UBER",
+        "merchant": "Uber",
+        "category": "transport",
+        "subcategory": "Ride Hailing",
+        "type": "expense",
+        "fingerprint": "6c5ac66f27ee711b",
+        "source": "rule",
+        "confidence": 0.9
+      },
+      {
+        "id": "txn_6ab3d4728291d885",
+        "date": "2026-01-03",
+        "amount": 8500000,
+        "normalized": "SALARY CREDIT",
+        "merchant": "Salary",
+        "category": "income",
+        "subcategory": "Salary",
+        "type": "income",
+        "fingerprint": "e5d8ad07664859ac",
+        "source": "rule",
+        "confidence": 0.95
+      },
+      {
+        "id": "txn_d39c200846ce05a5",
+        "date": "2026-01-05",
+        "amount": -214075,
+        "normalized": "PAID TO BIGBASKET",
+        "merchant": "BigBasket",
+        "category": "groceries",
+        "subcategory": "Quick Commerce",
+        "type": "expense",
+        "fingerprint": "a4c7bad642e945b9",
+        "source": "rule",
+        "confidence": 0.88
+      },
+      {
+        "id": "txn_39c3b65541f0863b",
+        "date": "2026-01-07",
+        "amount": -79900,
+        "normalized": "PAID TO AIRTEL",
+        "merchant": "Airtel",
+        "category": "bills",
+        "subcategory": "Mobile & Broadband",
+        "type": "expense",
+        "fingerprint": "1f83dcff01570f07",
+        "source": "rule",
+        "confidence": 0.82
+      },
+      {
+        "id": "txn_a77d25250a9ba76f",
+        "date": "2026-01-09",
+        "amount": -15000,
+        "normalized": "PAID TO XYZ1234",
+        "merchant": "Xyz1234",
+        "category": "uncategorised",
+        "subcategory": "Needs Review",
+        "type": "expense",
+        "fingerprint": "c5c55a26f454f804",
+        "source": "default",
+        "confidence": 0.3
+      },
+      {
+        "id": "txn_0f7db4bc23fccabb",
+        "date": "2026-01-10",
+        "amount": -500000,
+        "normalized": "PAID TO SELF TRANSFER TO OWN ACCOUNT",
+        "merchant": "Self Own",
+        "category": "transfers",
+        "subcategory": "Self Transfer",
+        "type": "transfer",
+        "fingerprint": "260c5389f06f9243",
+        "source": "rule",
+        "confidence": 0.9
+      },
+      {
+        "id": "txn_33ba63bdc033594f",
+        "date": "2026-01-12",
+        "amount": 150000,
+        "normalized": "MONEY RECEIVED FROM RAHUL",
+        "merchant": "Rahul",
+        "category": "income",
+        "subcategory": "Other Income",
+        "type": "income",
+        "fingerprint": "3f90741c3452b3eb",
+        "source": "rule",
+        "confidence": 0.7
+      },
+      {
+        "id": "txn_15ff3be92be27d3b",
+        "date": "2026-01-15",
+        "amount": -64900,
+        "normalized": "PAID TO NETFLIX",
+        "merchant": "Netflix",
+        "category": "entertainment",
+        "subcategory": "Streaming",
+        "type": "expense",
+        "fingerprint": "3d99f3255338b670",
+        "source": "rule",
+        "confidence": 0.88
+      },
+      {
+        "id": "txn_7275f38689650af2",
+        "date": "2026-01-20",
+        "amount": -32000,
+        "normalized": "PAID TO APOLLO PHARMACY",
+        "merchant": "Apollo Pharmacy",
+        "category": "health",
+        "subcategory": "Pharmacy",
+        "type": "expense",
+        "fingerprint": "df8ea9a7b727c2f8",
+        "source": "rule",
+        "confidence": 0.89
+      },
+      {
+        "id": "txn_56cb9dced3a04ea0",
+        "date": "2026-01-25",
+        "amount": -124500,
+        "normalized": "PAID TO IRCTC",
+        "merchant": "IRCTC",
+        "category": "travel",
+        "subcategory": "Trains & Buses",
+        "type": "expense",
+        "fingerprint": "0193b2a055354bb4",
+        "source": "rule",
+        "confidence": 0.93
+      },
+      {
+        "id": "txn_28c5131e1dc49180",
+        "date": "2026-02-01",
+        "amount": -41000,
+        "normalized": "PAID TO SWIGGY",
+        "merchant": "Swiggy",
+        "category": "food_dining",
+        "subcategory": "Food Delivery",
+        "type": "expense",
+        "fingerprint": "bdde83bba6624c1a",
+        "source": "rule",
+        "confidence": 0.85
+      },
+      {
+        "id": "txn_59b596f5f3312903",
+        "date": "2026-02-01",
+        "amount": -64900,
+        "normalized": "PAID TO NETFLIX",
+        "merchant": "Netflix",
+        "category": "entertainment",
+        "subcategory": "Streaming",
+        "type": "expense",
+        "fingerprint": "a6cf664f150c3b21",
+        "source": "rule",
+        "confidence": 0.88
+      },
+      {
+        "id": "txn_a911d33c6e017f6b",
+        "date": "2026-02-04",
+        "amount": -79900,
+        "normalized": "PAID TO AIRTEL",
+        "merchant": "Airtel",
+        "category": "bills",
+        "subcategory": "Mobile & Broadband",
+        "type": "expense",
+        "fingerprint": "a401b1cd145fe2e6",
+        "source": "rule",
+        "confidence": 0.82
+      },
+      {
+        "id": "txn_cb7a9a27ee24eae1",
+        "date": "2026-02-26",
+        "amount": -279900,
+        "normalized": "PAID TO MYNTRA",
+        "merchant": "Myntra",
+        "category": "shopping",
+        "subcategory": "Fashion",
+        "type": "expense",
+        "fingerprint": "664766d70229e306",
+        "source": "rule",
+        "confidence": 0.85
+      },
+      {
+        "id": "txn_6a70c4839acd2c14",
+        "date": "2026-03-01",
+        "amount": -64900,
+        "normalized": "PAID TO NETFLIX",
+        "merchant": "Netflix",
+        "category": "entertainment",
+        "subcategory": "Streaming",
+        "type": "expense",
+        "fingerprint": "25722b583f3edffc",
+        "source": "rule",
+        "confidence": 0.88
+      },
+      {
+        "id": "txn_31a4921ec6d0e25c",
+        "date": "2026-03-03",
+        "amount": -52000,
+        "normalized": "PAID TO SWIGGY",
+        "merchant": "Swiggy",
+        "category": "food_dining",
+        "subcategory": "Food Delivery",
+        "type": "expense",
+        "fingerprint": "2e73c638aeb1f9c0",
+        "source": "rule",
+        "confidence": 0.85
+      },
+      {
+        "id": "txn_eb0ac20838895201",
+        "date": "2026-03-04",
+        "amount": -79900,
+        "normalized": "PAID TO AIRTEL",
+        "merchant": "Airtel",
+        "category": "bills",
+        "subcategory": "Mobile & Broadband",
+        "type": "expense",
+        "fingerprint": "5c92e878181c64bf",
+        "source": "rule",
+        "confidence": 0.82
+      },
+      {
+        "id": "txn_0a4dc9f7781bdeb2",
+        "date": "2026-03-10",
+        "amount": -88000,
+        "normalized": "PAID TO ZEPTO",
+        "merchant": "Zepto",
+        "category": "groceries",
+        "subcategory": "Quick Commerce",
+        "type": "expense",
+        "fingerprint": "246e18d9c7c302db",
+        "source": "rule",
+        "confidence": 0.88
+      }
+    ],
+    "summary": {
+      "income": 8650000,
+      "expense": 1402225,
+      "net": 7247775,
+      "savingsRate": 83.79,
+      "count": 19,
+      "averageExpense": 82484,
+      "largestExpense": 279900,
+      "largestExpenseMerchant": "Myntra",
+      "uncategorisedCount": 1,
+      "transfers": 1
+    },
+    "categories": [
+      {
+        "category": "groceries",
+        "total": 302075,
+        "count": 2,
+        "share": 21.54
+      },
+      {
+        "category": "shopping",
+        "total": 279900,
+        "count": 1,
+        "share": 19.96
+      },
+      {
+        "category": "entertainment",
+        "total": 259600,
+        "count": 4,
+        "share": 18.51
+      },
+      {
+        "category": "bills",
+        "total": 239700,
+        "count": 3,
+        "share": 17.09
+      },
+      {
+        "category": "food_dining",
+        "total": 127900,
+        "count": 3,
+        "share": 9.12
+      },
+      {
+        "category": "travel",
+        "total": 124500,
+        "count": 1,
+        "share": 8.88
+      },
+      {
+        "category": "health",
+        "total": 32000,
+        "count": 1,
+        "share": 2.28
+      },
+      {
+        "category": "transport",
+        "total": 21550,
+        "count": 1,
+        "share": 1.54
+      },
+      {
+        "category": "uncategorised",
+        "total": 15000,
+        "count": 1,
+        "share": 1.07
+      }
+    ],
+    "months": [
+      {
+        "month": "2026-01",
+        "income": 8650000,
+        "expense": 651725,
+        "net": 7998275,
+        "count": 11
+      },
+      {
+        "month": "2026-02",
+        "income": 0,
+        "expense": 465700,
+        "net": -465700,
+        "count": 4
+      },
+      {
+        "month": "2026-03",
+        "income": 0,
+        "expense": 284800,
+        "net": -284800,
+        "count": 4
+      }
+    ],
+    "recurring": [
+      {
+        "merchant": "Airtel",
+        "amount": 79900,
+        "cadence": "monthly",
+        "occurrences": 3,
+        "nextExpected": "2026-04-01"
+      },
+      {
+        "merchant": "Swiggy",
+        "amount": 41000,
+        "cadence": "monthly",
+        "occurrences": 3,
+        "nextExpected": "2026-04-03"
+      },
+      {
+        "merchant": "Netflix",
+        "amount": 64900,
+        "cadence": "biweekly",
+        "occurrences": 4,
+        "nextExpected": "2026-03-18"
+      }
+    ]
+  }
+}

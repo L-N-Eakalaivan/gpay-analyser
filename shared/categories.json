@@ -1,0 +1,521 @@
+{
+  "version": 2,
+  "defaultCategory": "uncategorised",
+  "categories": [
+    {
+      "id": "food_dining",
+      "name": "Food & Dining",
+      "group": "Lifestyle",
+      "color": "#F97316",
+      "essential": false,
+      "subcategories": ["Food Delivery", "Restaurants", "Cafes & Bakeries", "Quick Bites"]
+    },
+    {
+      "id": "groceries",
+      "name": "Groceries",
+      "group": "Essentials",
+      "color": "#22C55E",
+      "essential": true,
+      "subcategories": ["Supermarket", "Quick Commerce", "Fresh Produce", "Household Supplies"]
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "group": "Essentials",
+      "color": "#3B82F6",
+      "essential": true,
+      "subcategories": ["Ride Hailing", "Fuel", "Public Transport", "Parking & Tolls", "Vehicle Service"]
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping",
+      "group": "Lifestyle",
+      "color": "#A855F7",
+      "essential": false,
+      "subcategories": ["E-commerce", "Fashion", "Electronics", "Home & Furniture"]
+    },
+    {
+      "id": "bills",
+      "name": "Bills & Utilities",
+      "group": "Essentials",
+      "color": "#EAB308",
+      "essential": true,
+      "subcategories": ["Mobile & Broadband", "Electricity", "Water", "Gas", "DTH & Cable", "Recharge"]
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "group": "Lifestyle",
+      "color": "#EC4899",
+      "essential": false,
+      "subcategories": ["Streaming", "Movies & Events", "Gaming", "Music"]
+    },
+    {
+      "id": "health",
+      "name": "Health & Fitness",
+      "group": "Essentials",
+      "color": "#EF4444",
+      "essential": true,
+      "subcategories": ["Pharmacy", "Doctor & Hospital", "Lab Tests", "Gym & Fitness"]
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "group": "Growth",
+      "color": "#06B6D4",
+      "essential": false,
+      "subcategories": ["Courses", "Books & Stationery", "School & College Fees", "Coaching"]
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "group": "Lifestyle",
+      "color": "#14B8A6",
+      "essential": false,
+      "subcategories": ["Flights", "Hotels", "Trains & Buses", "Holiday Packages"]
+    },
+    {
+      "id": "housing",
+      "name": "Rent & Housing",
+      "group": "Essentials",
+      "color": "#8B5CF6",
+      "essential": true,
+      "subcategories": ["Rent", "Maintenance", "Home Services", "Society Dues"]
+    },
+    {
+      "id": "finance",
+      "name": "Loans & Insurance",
+      "group": "Commitments",
+      "color": "#64748B",
+      "essential": true,
+      "subcategories": ["Loan EMI", "Credit Card Bill", "Insurance Premium", "Bank Charges"]
+    },
+    {
+      "id": "investments",
+      "name": "Investments",
+      "group": "Growth",
+      "color": "#10B981",
+      "essential": false,
+      "subcategories": ["Mutual Funds", "Stocks", "SIP", "Fixed Deposits", "Crypto"]
+    },
+    {
+      "id": "personal_care",
+      "name": "Personal Care",
+      "group": "Lifestyle",
+      "color": "#F472B6",
+      "essential": false,
+      "subcategories": ["Salon & Spa", "Grooming", "Wellness"]
+    },
+    {
+      "id": "donations",
+      "name": "Gifts & Donations",
+      "group": "Lifestyle",
+      "color": "#F59E0B",
+      "essential": false,
+      "subcategories": ["Charity", "Gifts", "Religious"]
+    },
+    {
+      "id": "cash",
+      "name": "Cash & ATM",
+      "group": "Other",
+      "color": "#78716C",
+      "essential": false,
+      "subcategories": ["ATM Withdrawal", "Cash Deposit"]
+    },
+    {
+      "id": "fees",
+      "name": "Fees & Charges",
+      "group": "Other",
+      "color": "#DC2626",
+      "essential": false,
+      "subcategories": ["Bank Fees", "Penalty", "Convenience Fee", "Late Fee"]
+    },
+    {
+      "id": "transfers",
+      "name": "Transfers",
+      "group": "Other",
+      "color": "#94A3B8",
+      "essential": false,
+      "subcategories": ["Self Transfer", "Sent to Person", "Received from Person", "Wallet"]
+    },
+    {
+      "id": "income",
+      "name": "Income",
+      "group": "Income",
+      "color": "#16A34A",
+      "essential": false,
+      "subcategories": ["Salary", "Freelance", "Refund", "Cashback", "Interest", "Other Income"]
+    },
+    {
+      "id": "uncategorised",
+      "name": "Uncategorised",
+      "group": "Other",
+      "color": "#6B7280",
+      "essential": false,
+      "subcategories": ["Needs Review"]
+    }
+  ],
+  "noiseTokens": [
+    "upi", "neft", "imps", "rtgs", "ach", "nach", "txn", "transaction", "ref", "reference",
+    "id", "no", "num", "utr", "paid", "pay", "payment", "to", "from", "via", "by", "for",
+    "sent", "received", "money", "transfer", "transfered", "debited", "credited", "debit",
+    "credit", "vpa", "ac", "a/c", "account", "bank", "successful", "success", "completed",
+    "googlepay", "gpay", "google", "paytm", "phonepe", "bhim", "inr", "rs", "rupees",
+    "on", "at", "the", "your", "you", "and", "of"
+  ],
+  "merchantAliases": {
+    "swiggy": "Swiggy",
+    "swiggyltd": "Swiggy",
+    "zomato": "Zomato",
+    "eatsure": "EatSure",
+    "dominos": "Domino's",
+    "pizzahut": "Pizza Hut",
+    "kfc": "KFC",
+    "mcdonalds": "McDonald's",
+    "burgerking": "Burger King",
+    "starbucks": "Starbucks",
+    "ccd": "Cafe Coffee Day",
+    "chaayos": "Chaayos",
+    "thirdwave": "Third Wave Coffee",
+    "blinkit": "Blinkit",
+    "grofers": "Blinkit",
+    "zepto": "Zepto",
+    "bigbasket": "BigBasket",
+    "instamart": "Swiggy Instamart",
+    "dmart": "DMart",
+    "reliancefresh": "Reliance Fresh",
+    "jiomart": "JioMart",
+    "amazon": "Amazon",
+    "amazonpay": "Amazon Pay",
+    "flipkart": "Flipkart",
+    "myntra": "Myntra",
+    "ajio": "AJIO",
+    "nykaa": "Nykaa",
+    "meesho": "Meesho",
+    "tatacliq": "Tata CLiQ",
+    "croma": "Croma",
+    "reliance digital": "Reliance Digital",
+    "uber": "Uber",
+    "olacabs": "Ola",
+    "ola": "Ola",
+    "rapido": "Rapido",
+    "namma yatri": "Namma Yatri",
+    "irctc": "IRCTC",
+    "indianrailways": "Indian Railways",
+    "redbus": "RedBus",
+    "abhibus": "AbhiBus",
+    "tnstc": "TNSTC",
+    "tamilnadu state transport": "TNSTC",
+    "ksrtc": "KSRTC",
+    "setc": "SETC",
+    "indigo": "IndiGo",
+    "airindia": "Air India",
+    "vistara": "Vistara",
+    "makemytrip": "MakeMyTrip",
+    "goibibo": "Goibibo",
+    "oyo": "OYO",
+    "airbnb": "Airbnb",
+    "sri murugan super market": "Sri Murugan Super Market",
+    "skstores": "SK Stores",
+    "srifoods": "Sri Foods",
+    "rhematransport": "Rhema Transport",
+    "rhematransports": "Rhema Transport",
+    "jio": "Jio",
+    "airtel": "Airtel",
+    "vodafone": "Vi",
+    "vi": "Vi",
+    "bsnl": "BSNL",
+    "act fibernet": "ACT Fibernet",
+    "bescom": "BESCOM",
+    "tneb": "TNEB",
+    "mseb": "MSEB",
+    "adani electricity": "Adani Electricity",
+    "tata power": "Tata Power",
+    "netflix": "Netflix",
+    "spotify": "Spotify",
+    "hotstar": "Disney+ Hotstar",
+    "prime video": "Prime Video",
+    "zee5": "ZEE5",
+    "sonyliv": "SonyLIV",
+    "youtube": "YouTube",
+    "bookmyshow": "BookMyShow",
+    "pvr": "PVR",
+    "inox": "INOX",
+    "apollo pharmacy": "Apollo Pharmacy",
+    "apollopharmacy": "Apollo Pharmacy",
+    "pharmeasy": "PharmEasy",
+    "1mg": "Tata 1mg",
+    "netmeds": "Netmeds",
+    "practo": "Practo",
+    "cultfit": "cult.fit",
+    "cult.fit": "cult.fit",
+    "byjus": "BYJU'S",
+    "unacademy": "Unacademy",
+    "vedantu": "Vedantu",
+    "coursera": "Coursera",
+    "udemy": "Udemy",
+    "zerodha": "Zerodha",
+    "groww": "Groww",
+    "upstox": "Upstox",
+    "kuvera": "Kuvera",
+    "coin": "Coin",
+    "indmoney": "INDmoney",
+    "lic": "LIC",
+    "hdfc life": "HDFC Life",
+    "icici prudential": "ICICI Prudential",
+    "star health": "Star Health",
+    "policybazaar": "PolicyBazaar",
+    "urban company": "Urban Company",
+    "urbanclap": "Urban Company",
+    "nobroker": "NoBroker",
+    "housing.com": "Housing.com",
+    "magicbricks": "MagicBricks",
+    "salary": "Salary",
+    "atm": "ATM"
+  },
+  "rules": [
+    {
+      "keywords": ["swiggy", "zomato", "eatsure", "dominos", "pizzahut", "kfc", "mcdonalds", "burgerking", "subway", "dunzo food"],
+      "category": "food_dining",
+      "subcategory": "Food Delivery",
+      "priority": 70
+    },
+    {
+      "keywords": ["fastfood", "fast food", "burger", "pizza", "sandwich", "shawarma", "momo", "rolls", "french fries", "snacks", "sweets", "juice", "chats", "foods"],
+      "category": "food_dining",
+      "subcategory": "Quick Bites",
+      "priority": 68
+    },
+    {
+      "keywords": ["starbucks", "ccd", "chaayos", "thirdwave", "blue tokai", "cafe", "cafes", "bakery", "coffee", "tea stall"],
+      "category": "food_dining",
+      "subcategory": "Cafes & Bakeries",
+      "priority": 60
+    },
+    {
+      "keywords": ["restaurant", "restaurent", "resturant", "hotel", "dhaba", "biryani", "biriyani", "briyani", "kitchen", "eatery", "food court", "barbeque", "bhavan", "mess", "canteen", "tiffin"],
+      "category": "food_dining",
+      "subcategory": "Restaurants",
+      "priority": 50
+    },
+    {
+      "keywords": ["blinkit", "zepto", "bigbasket", "instamart", "jiomart", "dmart", "reliance fresh", "more supermarket", "spencers", "nature basket", "flipkart minutes"],
+      "category": "groceries",
+      "subcategory": "Quick Commerce",
+      "priority": 75
+    },
+    {
+      "keywords": ["supermarket", "super market", "superstore", "hypermarket", "mart", "walmart", "wallmart", "kirana", "provision", "grocery", "groceries", "general store", "daily needs", "vegetables", "fruits", "milk", "dairy", "amul", "aavin", "heritage foods"],
+      "category": "groceries",
+      "subcategory": "Supermarket",
+      "priority": 78
+    },
+    {
+      "keywords": ["stores", "store", "provision store", "departmental store"],
+      "category": "groceries",
+      "subcategory": "Supermarket",
+      "priority": 52
+    },
+    {
+      "keywords": ["uber", "olacabs", "ola", "rapido", "namma yatri", "blusmart", "meru", "taxi", "cab", "auto rickshaw", "rickshaw"],
+      "category": "transport",
+      "subcategory": "Ride Hailing",
+      "priority": 80
+    },
+    {
+      "keywords": ["petrol", "diesel", "fuel", "indian oil", "hpcl", "bpcl", "shell", "cng", "petrol bunk", "filling station", "ev charging"],
+      "category": "transport",
+      "subcategory": "Fuel",
+      "priority": 80
+    },
+    {
+      "keywords": ["metro", "bmrcl", "dmrc", "bus", "ksrtc", "msrtc", "toll", "fastag", "parking", "tyre", "puncture", "vehicle service", "transport"],
+      "category": "transport",
+      "subcategory": "Public Transport",
+      "priority": 60
+    },
+    {
+      "keywords": ["metropolitan transport", "city bus", "local bus", "bus pass", "mtc chennai"],
+      "category": "transport",
+      "subcategory": "Public Transport",
+      "priority": 89
+    },
+    {
+      "keywords": ["tnstc", "setc", "state transport", "transport corporation", "road transport", "apsrtc", "tsrtc", "upsrtc", "gsrtc", "pepsu", "bus ticket", "bus booking", "bus stand", "redbus", "abhibus"],
+      "category": "travel",
+      "subcategory": "Trains & Buses",
+      "priority": 88
+    },
+    {
+      "keywords": ["irctc", "indian railways", "railway", "train ticket", "railway station", "confirmtkt", "trainman"],
+      "category": "travel",
+      "subcategory": "Trains & Buses",
+      "priority": 86
+    },
+    {
+      "keywords": ["indigo", "airindia", "vistara", "spicejet", "akasa", "emirates", "lufthansa", "qatar airways", "flight", "flight ticket", "airport", "ixigo", "skyscanner", "cleartrip"],
+      "category": "travel",
+      "subcategory": "Flights",
+      "priority": 86
+    },
+    {
+      "keywords": ["oyo", "airbnb", "hotel booking", "trivago", "treebo", "fabhotels", "guest house", "resort", "lodge", "marriott", "taj hotel", "itc hotel", "radisson"],
+      "category": "travel",
+      "subcategory": "Hotels",
+      "priority": 84
+    },
+    {
+      "keywords": ["makemytrip", "goibibo", "yatra", "holiday package", "tour package", "travel package", "travel agency"],
+      "category": "travel",
+      "subcategory": "Holiday Packages",
+      "priority": 82
+    },
+    {
+      "keywords": ["amazon", "flipkart", "meesho", "tatacliq", "croma", "reliance digital", "vijay sales", "poorvika", "sangeetha mobiles"],
+      "category": "shopping",
+      "subcategory": "E-commerce",
+      "priority": 70
+    },
+    {
+      "keywords": ["myntra", "ajio", "nykaa", "h&m", "zara", "uniqlo", "westside", "lifestyle", "pantaloons", "decathlon"],
+      "category": "shopping",
+      "subcategory": "Fashion",
+      "priority": 70
+    },
+    {
+      "keywords": ["ikea", "nilkamal", "pepperfry", "urban ladder", "home centre"],
+      "category": "shopping",
+      "subcategory": "Home & Furniture",
+      "priority": 64
+    },
+    {
+      "keywords": ["mobiles", "mobile store", "mobile world", "electronics", "laptop", "computer"],
+      "category": "shopping",
+      "subcategory": "Electronics",
+      "priority": 66
+    },
+    {
+      "keywords": ["jio", "airtel", "vodafone", "vi ", "bsnl", "act fibernet", "broadband", "recharge", "postpaid", "prepaid", "mobile bill", "wifi"],
+      "category": "bills",
+      "subcategory": "Mobile & Broadband",
+      "priority": 65
+    },
+    {
+      "keywords": ["bescom", "tneb", "mseb", "electricity", "electricitybill", "adani electricity", "tata power", "torrent power"],
+      "category": "bills",
+      "subcategory": "Electricity",
+      "priority": 75
+    },
+    {
+      "keywords": ["gas", "indane", "hp gas", "bharat gas", "water bill", "municipal", "property tax"],
+      "category": "bills",
+      "subcategory": "Gas",
+      "priority": 55
+    },
+    {
+      "keywords": ["tata sky", "tatasky", "d2h", "sun direct", "dish tv", "dth", "cable tv"],
+      "category": "bills",
+      "subcategory": "DTH & Cable",
+      "priority": 60
+    },
+    {
+      "keywords": ["netflix", "spotify", "hotstar", "prime video", "zee5", "sonyliv", "youtube premium", "apple music", "icloud", "google one"],
+      "category": "entertainment",
+      "subcategory": "Streaming",
+      "priority": 75
+    },
+    {
+      "keywords": ["bookmyshow", "pvr", "inox", "movie", "cinema", "steam", "playstation", "nintendo"],
+      "category": "entertainment",
+      "subcategory": "Movies & Events",
+      "priority": 65
+    },
+    {
+      "keywords": ["apollo pharmacy", "apollopharmacy", "pharmeasy", "1mg", "netmeds", "medplus", "pharmacy", "chemist", "medicals", "medical store"],
+      "category": "health",
+      "subcategory": "Pharmacy",
+      "priority": 78
+    },
+    {
+      "keywords": ["hospital", "clinic", "doctor", "dental", "optical", "nursing home"],
+      "category": "health",
+      "subcategory": "Doctor & Hospital",
+      "priority": 76
+    },
+    {
+      "keywords": ["diagnostics", "lab test", "pathology", "scan centre", "practo"],
+      "category": "health",
+      "subcategory": "Lab Tests",
+      "priority": 74
+    },
+    {
+      "keywords": ["cultfit", "cult.fit", "gym", "fitness", "yoga", "healthifyme", "wellness"],
+      "category": "health",
+      "subcategory": "Gym & Fitness",
+      "priority": 65
+    },
+    {
+      "keywords": ["udemy", "coursera", "unacademy", "vedantu", "byjus", "school fees", "college fees", "tuition", "coaching", "stationery", "kindle", "books", "hostel", "exam fee", "university", "college", "school", "institute", "iit", "iitmadras", "testbook", "xerox", "photocopy", "exam"],
+      "category": "education",
+      "subcategory": "Courses",
+      "priority": 65
+    },
+    {
+      "keywords": ["house rent", "rent paid", "rent payment", "rental", "landlord", "nobroker", "society maintenance", "maintenance charges", "society dues", "urban company", "urbanclap", "house cleaning", "plumber", "carpenter"],
+      "category": "housing",
+      "subcategory": "Rent",
+      "priority": 60
+    },
+    {
+      "keywords": ["emi", "loan", "credit card bill", "cred", "bajaj finance", "hdb financial", "tata capital", "insurance", "lic", "policy premium", "premium"],
+      "category": "finance",
+      "subcategory": "Loan EMI",
+      "priority": 65
+    },
+    {
+      "keywords": ["zerodha", "groww", "upstox", "kuvera", "coin", "indmoney", "mutual fund", "sip", "smallcase", "nps", "ppf", "fixed deposit", "recurring deposit", "crypto", "coindcx"],
+      "category": "investments",
+      "subcategory": "Mutual Funds",
+      "priority": 70
+    },
+    {
+      "keywords": ["salon", "saloon", "spa", "barber", "naturals", "looks salon", "urban clap beauty", "grooming", "haircut", "beauty parlour", "parlour", "parlor", "purplle"],
+      "category": "personal_care",
+      "subcategory": "Salon & Spa",
+      "priority": 60
+    },
+    {
+      "keywords": ["donation", "donate", "temple", "trust", "ngo", "charity", "gift", "church", "mosque", "masjid", "kovil"],
+      "category": "donations",
+      "subcategory": "Charity",
+      "priority": 55
+    },
+    {
+      "keywords": ["atm", "cash withdrawal", "cash wdl", "withdrawal"],
+      "category": "cash",
+      "subcategory": "ATM Withdrawal",
+      "priority": 85
+    },
+    {
+      "keywords": ["automobiles", "auto service", "car service", "bike service", "servicing"],
+      "category": "transport",
+      "subcategory": "Vehicle Service",
+      "priority": 62
+    },
+    {
+      "keywords": ["charge", "charges", "fee", "fees", "penalty", "gst", "convenience", "annual fee", "late payment"],
+      "category": "fees",
+      "subcategory": "Bank Fees",
+      "priority": 40
+    }
+  ],
+  "incomeRules": [
+    { "keywords": ["salary", "sal cr", "payroll", "wages", "stipend"], "subcategory": "Salary", "priority": 90 },
+    { "keywords": ["refund", "reversal", "cashback", "reward"], "subcategory": "Cashback", "priority": 80 },
+    { "keywords": ["interest", "int credit", "fd interest"], "subcategory": "Interest", "priority": 70 },
+    { "keywords": ["freelance", "invoice", "client payment", "consulting"], "subcategory": "Freelance", "priority": 70 }
+  ],
+  "transferRules": [
+    { "keywords": ["self transfer", "own account", "to self", "from self", "credit card payment", "card bill payment", "wallet top up", "add money", "load wallet"], "subcategory": "Self Transfer" }
+  ]
+}

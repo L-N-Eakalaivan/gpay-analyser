@@ -1,0 +1,957 @@
+{
+  "description": "Statement-library analytics contract. Python (backend) must reproduce every value from the same CSVs.",
+  "generatedAt": "2026-03-20T00:00:00.000Z",
+  "input": {
+    "csvA": "Date,Time,Transaction Details,Type,Amount,Transaction ID,Status\n01/01/2026,09:12:00,Paid to Swiggy,Debit,349.00,UPI100000000001,SUCCESS\n02/01/2026,20:45:00,Paid to Netflix,Debit,649.00,UPI100000000002,SUCCESS\n05/01/2026,11:30:00,Salary credit, Credit,85000.00,UPI100000000003,SUCCESS\n10/01/2026,15:00:00,Refund from Amazon, Credit,500.00,UPI100000000004,SUCCESS\n12/01/2026,13:00:00,Paid to self transfer to own account,Debit,5000.00,UPI100000000005,SUCCESS\n20/01/2026,12:00:00,Paid to Apollo Pharmacy,Debit,320.00,UPI100000000006,SUCCESS\n01/02/2026,19:30:00,Paid to Swiggy,Debit,410.00,UPI100000000007,SUCCESS\n15/02/2026,08:00:00,Paid to Uber,Debit,215.50,UPI100000000008,SUCCESS\n01/03/2026,20:50:00,Paid to Netflix,Debit,649.00,UPI100000000009,SUCCESS",
+    "csvB": "Date,Time,Transaction Details,Type,Amount,Transaction ID,Status\n02/01/2026,20:45:00,Paid to Netflix,Debit,649.00,UPI100000000002,SUCCESS\n01/02/2026,19:30:00,Paid to Swiggy,Debit,410.00,UPI100000000007,SUCCESS\n03/03/2026,21:10:00,Paid to Zomato,Debit,720.00,UPI200000000001,SUCCESS",
+    "statements": [
+      {
+        "id": "stmt_a",
+        "name": "January to March",
+        "filename": "gpay-jan-mar.csv",
+        "format": "csv",
+        "importedAt": "2026-03-20T10:00:00Z",
+        "periodFrom": "2026-01-01",
+        "periodTo": "2026-03-01",
+        "groupId": null,
+        "labelIds": [
+          "monthly"
+        ]
+      },
+      {
+        "id": "stmt_b",
+        "name": "Overlapping export",
+        "filename": "gpay-overlap.csv",
+        "format": "csv",
+        "importedAt": "2026-03-21T10:00:00Z",
+        "periodFrom": "2026-01-02",
+        "periodTo": "2026-03-03",
+        "groupId": null,
+        "labelIds": []
+      }
+    ]
+  },
+  "expected": {
+    "analysis": {
+      "summary": {
+        "income": 8550000,
+        "sent": 331250,
+        "refunds": 50000,
+        "expensesAfterRefunds": 281250,
+        "net": 8218750,
+        "count": 10,
+        "average": 986806,
+        "median": 50000,
+        "highest": {
+          "amount": 8500000,
+          "merchant": "Salary",
+          "date": "2026-01-05",
+          "type": "income"
+        },
+        "lowest": {
+          "amount": 21550,
+          "merchant": "Uber",
+          "date": "2026-02-15",
+          "type": "expense"
+        },
+        "incomingCount": 2,
+        "outgoingCount": 7,
+        "transfers": 1,
+        "transferTotal": 500000,
+        "refundCount": 1
+      },
+      "categories": [
+        {
+          "category": "food_dining",
+          "name": "Food & Dining",
+          "color": "#F97316",
+          "total": 147900,
+          "count": 3,
+          "share": 44.65
+        },
+        {
+          "category": "entertainment",
+          "name": "Entertainment",
+          "color": "#EC4899",
+          "total": 129800,
+          "count": 2,
+          "share": 39.18
+        },
+        {
+          "category": "health",
+          "name": "Health & Fitness",
+          "color": "#EF4444",
+          "total": 32000,
+          "count": 1,
+          "share": 9.66
+        },
+        {
+          "category": "transport",
+          "name": "Transport",
+          "color": "#3B82F6",
+          "total": 21550,
+          "count": 1,
+          "share": 6.51
+        }
+      ],
+      "incomeCategories": [
+        {
+          "category": "income",
+          "name": "Income",
+          "color": "#16A34A",
+          "total": 8550000,
+          "count": 2,
+          "share": 100
+        }
+      ],
+      "merchants": [
+        {
+          "merchant": "Netflix",
+          "category": "entertainment",
+          "total": 129800,
+          "count": 2,
+          "average": 64900,
+          "firstDate": "2026-01-02",
+          "lastDate": "2026-03-01",
+          "share": 39.18
+        },
+        {
+          "merchant": "Swiggy",
+          "category": "food_dining",
+          "total": 75900,
+          "count": 2,
+          "average": 37950,
+          "firstDate": "2026-01-01",
+          "lastDate": "2026-02-01",
+          "share": 22.91
+        },
+        {
+          "merchant": "Zomato",
+          "category": "food_dining",
+          "total": 72000,
+          "count": 1,
+          "average": 72000,
+          "firstDate": "2026-03-03",
+          "lastDate": "2026-03-03",
+          "share": 21.74
+        },
+        {
+          "merchant": "Apollo Pharmacy",
+          "category": "health",
+          "total": 32000,
+          "count": 1,
+          "average": 32000,
+          "firstDate": "2026-01-20",
+          "lastDate": "2026-01-20",
+          "share": 9.66
+        },
+        {
+          "merchant": "Uber",
+          "category": "transport",
+          "total": 21550,
+          "count": 1,
+          "average": 21550,
+          "firstDate": "2026-02-15",
+          "lastDate": "2026-02-15",
+          "share": 6.51
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-01-01",
+          "expense": 34900,
+          "income": 0
+        },
+        {
+          "date": "2026-01-02",
+          "expense": 64900,
+          "income": 0
+        },
+        {
+          "date": "2026-01-03",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-04",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-05",
+          "expense": 0,
+          "income": 8500000
+        },
+        {
+          "date": "2026-01-06",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-07",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-08",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-09",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-10",
+          "expense": 0,
+          "income": 50000
+        },
+        {
+          "date": "2026-01-11",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-12",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-13",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-14",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-15",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-16",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-17",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-18",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-19",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-20",
+          "expense": 32000,
+          "income": 0
+        },
+        {
+          "date": "2026-01-21",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-22",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-23",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-24",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-25",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-26",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-27",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-28",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-29",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-30",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-01-31",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-01",
+          "expense": 41000,
+          "income": 0
+        },
+        {
+          "date": "2026-02-02",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-03",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-04",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-05",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-06",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-07",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-08",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-09",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-10",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-11",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-12",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-13",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-14",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-15",
+          "expense": 21550,
+          "income": 0
+        },
+        {
+          "date": "2026-02-16",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-17",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-18",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-19",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-20",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-21",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-22",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-23",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-24",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-25",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-26",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-27",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-02-28",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-03-01",
+          "expense": 64900,
+          "income": 0
+        },
+        {
+          "date": "2026-03-02",
+          "expense": 0,
+          "income": 0
+        },
+        {
+          "date": "2026-03-03",
+          "expense": 72000,
+          "income": 0
+        }
+      ],
+      "weekly": [
+        {
+          "week": "2025-12-29",
+          "expense": 99800,
+          "income": 0
+        },
+        {
+          "week": "2026-01-05",
+          "expense": 0,
+          "income": 8550000
+        },
+        {
+          "week": "2026-01-19",
+          "expense": 32000,
+          "income": 0
+        },
+        {
+          "week": "2026-01-26",
+          "expense": 41000,
+          "income": 0
+        },
+        {
+          "week": "2026-02-09",
+          "expense": 21550,
+          "income": 0
+        },
+        {
+          "week": "2026-02-23",
+          "expense": 64900,
+          "income": 0
+        },
+        {
+          "week": "2026-03-02",
+          "expense": 72000,
+          "income": 0
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2026-01",
+          "income": 8550000,
+          "expense": 131800,
+          "net": 8418200,
+          "count": 5
+        },
+        {
+          "month": "2026-02",
+          "income": 0,
+          "expense": 62550,
+          "net": -62550,
+          "count": 2
+        },
+        {
+          "month": "2026-03",
+          "income": 0,
+          "expense": 136900,
+          "net": -136900,
+          "count": 2
+        }
+      ],
+      "statements": [
+        {
+          "id": "stmt_a",
+          "count": 9,
+          "income": 8550000,
+          "expense": 259250,
+          "net": 8290750,
+          "refunds": 50000,
+          "from": "2026-01-01",
+          "to": "2026-03-01"
+        },
+        {
+          "id": "stmt_b",
+          "count": 1,
+          "income": 0,
+          "expense": 72000,
+          "net": -72000,
+          "refunds": 0,
+          "from": "2026-03-03",
+          "to": "2026-03-03"
+        }
+      ],
+      "overlap": [],
+      "duplicates": [
+        {
+          "transactionId": "txn_a6fb5235a832d083",
+          "keptId": "txn_a6fb5235a832d083",
+          "reason": "reference",
+          "statementId": "stmt_b",
+          "matchedStatementId": "stmt_a",
+          "date": "2026-01-02",
+          "amount": -64900,
+          "merchant": "Netflix"
+        },
+        {
+          "transactionId": "txn_28c5131e1dc49180",
+          "keptId": "txn_28c5131e1dc49180",
+          "reason": "reference",
+          "statementId": "stmt_b",
+          "matchedStatementId": "stmt_a",
+          "date": "2026-02-01",
+          "amount": -41000,
+          "merchant": "Swiggy"
+        }
+      ],
+      "duplicateCount": 2,
+      "from": "2026-01-01",
+      "to": "2026-03-03"
+    },
+    "comparison": {
+      "entries": [
+        {
+          "id": "stmt_a",
+          "name": "January to March",
+          "summary": {
+            "income": 8550000,
+            "sent": 259250,
+            "refunds": 50000,
+            "expensesAfterRefunds": 209250,
+            "net": 8290750,
+            "count": 9,
+            "average": 1101156,
+            "median": 45500,
+            "highest": {
+              "amount": 8500000,
+              "merchant": "Salary",
+              "date": "2026-01-05",
+              "type": "income"
+            },
+            "lowest": {
+              "amount": 21550,
+              "merchant": "Uber",
+              "date": "2026-02-15",
+              "type": "expense"
+            },
+            "incomingCount": 2,
+            "outgoingCount": 6,
+            "transfers": 1,
+            "transferTotal": 500000,
+            "refundCount": 1
+          },
+          "count": 9,
+          "months": [
+            {
+              "month": "2026-01",
+              "income": 8550000,
+              "expense": 131800,
+              "net": 8418200,
+              "count": 5
+            },
+            {
+              "month": "2026-02",
+              "income": 0,
+              "expense": 62550,
+              "net": -62550,
+              "count": 2
+            },
+            {
+              "month": "2026-03",
+              "income": 0,
+              "expense": 64900,
+              "net": -64900,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "stmt_b",
+          "name": "Overlapping export",
+          "summary": {
+            "income": 0,
+            "sent": 177900,
+            "refunds": 0,
+            "expensesAfterRefunds": 177900,
+            "net": -177900,
+            "count": 3,
+            "average": 59300,
+            "median": 64900,
+            "highest": {
+              "amount": 72000,
+              "merchant": "Zomato",
+              "date": "2026-03-03",
+              "type": "expense"
+            },
+            "lowest": {
+              "amount": 41000,
+              "merchant": "Swiggy",
+              "date": "2026-02-01",
+              "type": "expense"
+            },
+            "incomingCount": 0,
+            "outgoingCount": 3,
+            "transfers": 0,
+            "transferTotal": 0,
+            "refundCount": 0
+          },
+          "count": 3,
+          "months": [
+            {
+              "month": "2026-01",
+              "income": 0,
+              "expense": 64900,
+              "net": -64900,
+              "count": 1
+            },
+            {
+              "month": "2026-02",
+              "income": 0,
+              "expense": 41000,
+              "net": -41000,
+              "count": 1
+            },
+            {
+              "month": "2026-03",
+              "income": 0,
+              "expense": 72000,
+              "net": -72000,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "key": "income",
+          "label": "Money received",
+          "unit": "paise",
+          "values": [
+            8550000,
+            0
+          ],
+          "changePct": [
+            0,
+            -100
+          ]
+        },
+        {
+          "key": "sent",
+          "label": "Money sent",
+          "unit": "paise",
+          "values": [
+            259250,
+            177900
+          ],
+          "changePct": [
+            0,
+            -31.38
+          ]
+        },
+        {
+          "key": "net",
+          "label": "Net cash flow",
+          "unit": "paise",
+          "values": [
+            8290750,
+            -177900
+          ],
+          "changePct": [
+            0,
+            -102.15
+          ]
+        },
+        {
+          "key": "count",
+          "label": "Transactions",
+          "unit": "count",
+          "values": [
+            9,
+            3
+          ],
+          "changePct": [
+            0,
+            -66.67
+          ]
+        },
+        {
+          "key": "average",
+          "label": "Average transaction",
+          "unit": "paise",
+          "values": [
+            1101156,
+            59300
+          ],
+          "changePct": [
+            0,
+            -94.61
+          ]
+        },
+        {
+          "key": "refunds",
+          "label": "Refunds",
+          "unit": "paise",
+          "values": [
+            50000,
+            0
+          ],
+          "changePct": [
+            0,
+            -100
+          ]
+        },
+        {
+          "key": "merchants",
+          "label": "Distinct merchants",
+          "unit": "count",
+          "values": [
+            4,
+            3
+          ],
+          "changePct": [
+            0,
+            -25
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category": "entertainment",
+          "name": "Entertainment",
+          "color": "#EC4899",
+          "values": [
+            {
+              "total": 129800,
+              "count": 2,
+              "share": 66.67
+            },
+            {
+              "total": 64900,
+              "count": 1,
+              "share": 33.33
+            }
+          ]
+        },
+        {
+          "category": "food_dining",
+          "name": "Food & Dining",
+          "color": "#F97316",
+          "values": [
+            {
+              "total": 75900,
+              "count": 2,
+              "share": 40.18
+            },
+            {
+              "total": 113000,
+              "count": 2,
+              "share": 59.82
+            }
+          ]
+        },
+        {
+          "category": "health",
+          "name": "Health & Fitness",
+          "color": "#EF4444",
+          "values": [
+            {
+              "total": 32000,
+              "count": 1,
+              "share": 100
+            },
+            {
+              "total": 0,
+              "count": 0,
+              "share": 0
+            }
+          ]
+        },
+        {
+          "category": "transport",
+          "name": "Transport",
+          "color": "#3B82F6",
+          "values": [
+            {
+              "total": 21550,
+              "count": 1,
+              "share": 100
+            },
+            {
+              "total": 0,
+              "count": 0,
+              "share": 0
+            }
+          ]
+        }
+      ],
+      "merchants": [
+        {
+          "merchant": "Netflix",
+          "values": [
+            {
+              "total": 129800,
+              "count": 2
+            },
+            {
+              "total": 64900,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "merchant": "Swiggy",
+          "values": [
+            {
+              "total": 75900,
+              "count": 2
+            },
+            {
+              "total": 41000,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "merchant": "Apollo Pharmacy",
+          "values": [
+            {
+              "total": 32000,
+              "count": 1
+            },
+            {
+              "total": 0,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "merchant": "Uber",
+          "values": [
+            {
+              "total": 21550,
+              "count": 1
+            },
+            {
+              "total": 0,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "merchant": "Zomato",
+          "values": [
+            {
+              "total": 0,
+              "count": 0
+            },
+            {
+              "total": 72000,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "months": {
+        "months": [
+          "2026-01",
+          "2026-02",
+          "2026-03"
+        ],
+        "series": [
+          {
+            "id": "stmt_a",
+            "name": "January to March",
+            "values": [
+              131800,
+              62550,
+              64900
+            ]
+          },
+          {
+            "id": "stmt_b",
+            "name": "Overlapping export",
+            "values": [
+              64900,
+              41000,
+              72000
+            ]
+          }
+        ]
+      },
+      "allMonths": [
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    }
+  }
+}
